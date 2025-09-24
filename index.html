@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>小白菜洁净化处理一体机</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Microsoft YaHei', sans-serif;
+        }
+        body {
+            background-color: #f5f5f5;
+            padding: 20px;
+        }
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+        header {
+            background: #4CAF50;
+            color: white;
+            text-align: center;
+            padding: 20px;
+            position: relative; /* 新增：使右上角时间可绝对定位 */
+        }
+        h1 {
+            font-size: 28px;
+            letter-spacing: 2px;
+        }
+        .clock {
+            position: absolute;
+            top: 8px;
+            right: 12px;
+            color: #fff;
+            font-size: 14px;
+            opacity: 0.9;
+            white-space: nowrap;
+        }
+        .dashboard {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 20px;
+            padding: 20px;
+        }
+        .card {
+            background: #f9f9f9;
+            border-radius: 10px;
+            padding: 20px;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.05);
+            border: 1px solid #e0e0e0;
+        }
+        .card-title {
+            color: #4CAF50;
+            margin-bottom: 15px;
+            font-size: 18px;
+            font-weight: bold;
+            display: flex;
+            align-items: center;
+        }
+        .card-title i {
+            margin-right: 10px;
+            font-size: 20px;
+        }
+        .sensor-data {
+            display: flex;
+            justify-content: space-around;
+            text-align: center;
+        }
+        .sensor-item {
+            padding: 10px;
+        }
+        .sensor-value {
+            font-size: 24px;
+            font-weight: bold;
+            margin: 10px 0;
+            color: #333;
+        }
+        .sensor-label {
+            color: #666;
+            font-size: 14px;
+        }
+        .weight-container {
+            text-align: center;
+        }
+        .weight-value {
+            font-size: 36px;
+            color: #333;
+            margin: 15px 0;
+        }
+        .chart-placeholder {
+            height: 150px;
+            background: #e8f5e9;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #666;
+            margin-top: 15px;
+        }
+        .status-indicator {
+            display: flex;
+            align-items: center;
+            margin-top: 10px;
+        }
+        .status-dot {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            margin-right: 10px;
+        }
+        .normal {
+            background-color: #4CAF50;
+        }
+        .warning {
+            background-color: #FFC107;
+        }
+        .error {
+            background-color: #F44336;
+        }
+        .status-text {
+            font-size: 16px;
+        }
+        .log-container {
+            margin-top: 15px;
+            height: 100px;
+            overflow-y: auto;
+            border: 1px solid #e0e0e0;
+            border-radius: 5px;
+            padding: 10px;
+            background: white;
+        }
+        .log-entry {
+            margin-bottom: 5px;
+            font-size: 14px;
+        }
+        .log-time {
+            color: #4CAF50;
+            margin-right: 10px;
+        }
+        @media (max-width: 600px) {
+            .dashboard {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>小白菜洁净化处理一体机</h1>
+            <div class="clock" id="clock"></div> <!-- 新增：右上角时间 -->
+        </header>
+        <div class="dashboard">
+            <div class="card">
+                <div class="card-title">环境监测</div>
+                <div class="sensor-data">
+                    <div class="sensor-item">
+                        <div class="sensor-value">25.6°C</div>
+                        <div class="sensor-label">温度</div>
+                    </div>
+                    <div class="sensor-item">
+                        <div class="sensor-value">68%</div>
+                        <div class="sensor-label">湿度</div>
+                    </div>
+                </div>
+            </div>
+            <div class="card">
+                <div class="card-title">设备状态</div>
+                <div class="status-indicator">
+                    <div class="status-dot normal"></div>
+                    <div class="status-text">运行正常</div>
+                </div>
+            </div>
+            <div class="card">
+                <div class="card-title">蔬菜处理统计</div>
+                <div class="weight-container">
+                    <div class="weight-value">1,248.5 kg</div>
+                    <div>已处理蔬菜总重量</div>
+                </div>
+                <div class="chart-placeholder">
+                    重量统计图表区域
+                </div>
+            </div>
+            <div class="card">
+                <div class="card-title">故障诊断</div>
+                <div class="status-indicator">
+                    <div class="status-dot normal"></div>
+                    <div class="status-text">当前无故障</div>
+                </div>
+                <div class="log-container">
+                    <div class="log-entry">
+                        <span class="log-time">10:25:36</span>
+                        <span>系统自检完成，所有模块正常</span>
+                    </div>
+                    <div class="log-entry">
+                        <span class="log-time">09:15:22</span>
+                        <span>启动清洁程序，耗时15分钟</span>
+                    </div>
+                    <div class="log-entry">
+                        <span class="log-time">08:30:11</span>
+                        <span>开始处理今日第一批蔬菜</span>
+                    </div>
+                </div>
+            </div>
+            <div class="card">
+                <div class="card-title">压力传感器</div>
+                <div class="sensor-data">
+                    <div class="sensor-item">
+                        <div class="sensor-value">101.3 kPa</div>
+                        <div class="sensor-label">压力</div>
+                    </div>
+                </div>
+                <div class="chart-placeholder">压力趋势图表区域</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 新增：时钟脚本，放在 body 结束前 -->
+    <script>
+        (function () {
+            function pad2(n){ return n < 10 ? '0' + n : n; }
+            function updateClock(){
+                var d = new Date();
+                var text = d.getFullYear() + '年'
+                         + pad2(d.getMonth() + 1) + '月'
+                         + pad2(d.getDate()) + '日 '
+                         + pad2(d.getHours()) + ':' 
+                         + pad2(d.getMinutes()) + ':' 
+                         + pad2(d.getSeconds());
+                var el = document.getElementById('clock');
+                if (el) el.textContent = text;
+            }
+            updateClock();
+            setInterval(updateClock, 1000);
+        })();
+    </script>
+</body>
+</html>
